@@ -44,7 +44,7 @@ public class MainApp extends Application {
 		
 		Button addBtn = new Button("+ Add Book");
 			addBtn.setOnAction(e -> {
-			AddBookView addView = new AddBookView();
+			AddBookView addView = new AddBookView(refreshBtn);
 			addView.show();
 		});
 		
@@ -67,7 +67,7 @@ public class MainApp extends Application {
 			});
 		
 		VBox root = new VBox(10);
-		root.getChildren().addAll(refreshBtn, addBtn, deleteBtn, tableView);
+		root.getChildren().addAll(addBtn, deleteBtn, tableView);
 		root.setStyle("-fx-padding: 20;");
 		
 		
