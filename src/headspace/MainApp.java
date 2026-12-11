@@ -63,7 +63,7 @@ public class MainApp extends Application {
 			});
 		
 		VBox root = new VBox(10);
-		root.getChildren().addAll(refreshBtn, addBtn, tableView);
+		root.getChildren().addAll(refreshBtn, addBtn, deleteBtn, tableView);
 		root.setStyle("-fx-padding: 20;");
 		
 		
