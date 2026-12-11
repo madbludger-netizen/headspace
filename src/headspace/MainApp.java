@@ -50,8 +50,17 @@ public class MainApp extends Application {
 		
 		Button deleteBtn = new Button("Delete Selected");
 			deleteBtn.setOnAction(e -> {
-				Book selectedBook
-			}
+				Book selectedBook = tableView.getSelectionModel().getSelectedItem();
+				
+				if(selectedBook != null) {
+					BookDAO dao = new BookDAO();
+					dao.deleteBook(selectedBook.getBookId());
+					
+					loadLibraryData();
+				} else {
+					System.out.println("No book selected. Please click a row first!");
+				}
+			});
 		
 		VBox root = new VBox(10);
 		root.getChildren().addAll(refreshBtn, addBtn, tableView);
