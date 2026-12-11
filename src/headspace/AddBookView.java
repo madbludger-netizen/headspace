@@ -2,6 +2,7 @@ package headspace;
 
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -69,8 +70,11 @@ public class AddBookView {
 			System.out.println("Book added successfully!");
 			
 		} catch (NumberFormatException ex) {
-			
-			System.out.println("Error: Page Count and Rating must be numbers!");
+			Alert alert = new Alert(Alert.AlertType.ERROR);
+			alert.setTitle("Invalid Input");
+			alert.setHeaderText(null);
+			alert.setContentText("Page Count and Rating must be numbers!");
+			alert.showAndWait();
 			
 		}
 	});

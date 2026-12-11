@@ -59,7 +59,10 @@ public class MainApp extends Application {
 					
 					loadLibraryData();
 				} else {
-					System.out.println("No book selected. Please click a row first!");
+							Alert alert = new Alert(Alert.AlertType.WARNING);
+							alert.setTitle("No Book Selected");
+							alert.setHeaderText(null); alert.setContentText("Please click on a book in the table first!");
+							alert.showAndWait();
 				}
 			});
 		
