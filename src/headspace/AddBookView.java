@@ -34,7 +34,7 @@ public class AddBookView {
 
 		Button saveBtn = new Button("Save Book");
 
-		grid.add(new Label("Titile:"), 0, 0);
+		grid.add(new Label("Title:"), 0, 0);
 		grid.add(titleField, 1, 0);
 
 		grid.add(new Label("Author:"), 0, 1);
@@ -49,7 +49,7 @@ public class AddBookView {
 		grid.add(new Label("Status (TBR/Reading/Finished):"), 0, 4);
 		grid.add(statusField, 1, 4);
 
-		grid.add(new Label("Rating (1-5:"), 0, 5);
+		grid.add(new Label("Rating (1-5):"), 0, 5);
 		grid.add(ratingField, 1, 5);
 
 		grid.add(saveBtn, 1, 6);
