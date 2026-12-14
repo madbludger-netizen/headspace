@@ -28,5 +28,32 @@ public class AnnotationDAO {
 			e.printStackTrace();
 		}
 	}
+	
+	public ObservableList<Annotation> getAnnotationsByBook(int bookId) {
+		ObservableList<Annotation> list = FXCollections.observableArrayList();
+		String sql = "SELECT * FROM annotation WHERE book_id = ?";
+		
+		try (Connection conn = DatabaseConnector.getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			
+			pstmt.setInt(1, bookId);
+			ResultSet rs = pstmt.executeQuery();
+			
+			while (rs.next()) {
+				Annotation note = new Annotation();
+				note.setNoteId(rs.getInt("note_id"));
+				note.setBookId(rs.getInt("book_id"));
+				note.setNoteText(rs.getString("note_text"));
+				note.setPageNumber(rs.getInt("page_number"));
+				list.add(note);
+			}
+			
+		} catch (SQLException e) {
+			System.out.println("Error retriving annotations.");
+			e.printStackTrace();
+		}
+		
+		return list;
+	}
 
 }
