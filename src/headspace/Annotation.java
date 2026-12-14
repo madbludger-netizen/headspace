@@ -21,7 +21,7 @@ public class Annotation {
 		return noteId;
 	}
 
-	public void setNotId(int noteId) {
+	public void setNoteId(int noteId) {
 		this.noteId = noteId;
 	}
 
