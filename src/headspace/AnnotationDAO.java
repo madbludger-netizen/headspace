@@ -55,5 +55,24 @@ public class AnnotationDAO {
 		
 		return list;
 	}
+	
+	public void updateAnnotation(Annotation annotation) {
+		String sql = "UPDATE annotation SET note_text = ?, page_number = ? WHERE note_id = ?";
+		
+		try(Connection conn = DatabaseConnector.getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			
+			pstmt.setString(1, annotation.getNoteText());
+			pstmt.setInt(2, annotation.getPageNumber());
+			pstmt.setInt(3, annotation.getNoteId());
+			
+			pstmt.executeUpdate();
+			System.out.println("Annotation updated.");
+			
+		} catch (SQLException e) {
+			System.out.println("Error updating annotation.");
+			e.printStackTrace();
+		}
+	}
 
 }

@@ -107,9 +107,26 @@ public class MainApp extends Application {
 					alert.showAndWait();
 				}
 			});
+			
+			Button viewNotesBtn = new Button("View Notes");
+			viewNotesBtn.setOnAction(e -> {
+				Book selectedBook = tableView.getSelectionModel().getSelectedItem();
+				
+				if (selectedBook !=null) {
+					ViewNotesView view = new ViewNotesView(selectedBook);
+					view.show();
+				} else {
+					Alert alert = new Alert(Alert.AlertType.WARNING);
+					alert.setTitle("No Book Selected");
+					alert.setHeaderText(null);
+					alert.setContentText("Please click on a book in the table first to view notes!");
+					alert.showAndWait();
+				}
+			});
+			
 		
 		VBox root = new VBox(10);
-		root.getChildren().addAll(addBtn, deleteBtn, markReadBtn, notesBtn, tableView);
+		root.getChildren().addAll(addBtn, deleteBtn, markReadBtn, notesBtn, viewNotesBtn, tableView);
 		root.setStyle("-fx-padding: 20;");
 		
 		
