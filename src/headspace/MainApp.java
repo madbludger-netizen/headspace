@@ -68,7 +68,7 @@ public class MainApp extends Application {
 			
 			Button markReadBtn = new Button("Mark as Read");
 			markReadBtn.setOnAction(e -> {
-				Book seclecedBook = tableView.getSelectionModel().getSelectedItem();
+				Book selectedBook = tableView.getSelectionModel().getSelectedItem();
 				
 				if (selectedBook != null) {
 					BookDAO dao = new BookDAO();
@@ -79,12 +79,12 @@ public class MainApp extends Application {
 					Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
 					successAlert.setTitle("Success");
 					successAlert.setHeaderText(null);
-					successAlert.setContentText(selectedBook.getTitle() + "has been maked as Finished");
+					successAlert.setContentText(selectedBook.getTitle() + "has been maked as Finished!");
 					successAlert.showAndWait();
 					
 				} else {
 					Alert alert = new Alert(Alert.AlertType.WARNING);
-					alert.setTitle("No Book Seclected");
+					alert.setTitle("No Book Selected");
 					alert.setHeaderText(null);
 					alert.setContentText("Please click on a book in the table first!");
 					alert.showAndWait();
