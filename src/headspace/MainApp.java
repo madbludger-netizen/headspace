@@ -79,7 +79,7 @@ public class MainApp extends Application {
 					Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
 					successAlert.setTitle("Success");
 					successAlert.setHeaderText(null);
-					successAlert.setContentText(selectedBook.getTitle() + "has been maked as Finished!");
+					successAlert.setContentText(selectedBook.getTitle() + "has been marked as Finished!");
 					successAlert.showAndWait();
 					
 				} else {
