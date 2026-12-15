@@ -81,6 +81,25 @@ public class BookDAO {
 	}
 	
 	
+	public void markAsRead(int bookId) {
+		String sql = "UPDATE book SET status = 'Finished' WHERE book_id = ?";
+		
+		try (Connection conn = DatabaseConnector.getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(sql)) {
+			
+			pstmt.setInt(1,  bookId);
+			pstmt.executeUpdate();
+			System.out.println("Book marked Finished.");
+			
+		} catch (SQLException e) {
+			System.out.println("error updating book status.");
+			e.printStackTrace();
+		
+			
+		}
+	}
+	
+	
 	public static void main(String[] args) {
 		BookDAO dao = new BookDAO();
 		

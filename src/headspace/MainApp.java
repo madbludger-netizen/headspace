@@ -65,9 +65,51 @@ public class MainApp extends Application {
 							alert.showAndWait();
 				}
 			});
+			
+			Button markReadBtn = new Button("Mark as Read");
+			markReadBtn.setOnAction(e -> {
+				Book seclecedBook = tableView.getSelectionModel().getSelectedItem();
+				
+				if (selectedBook != null) {
+					BookDAO dao = new BookDAO();
+					dao.markAsRead(selectedBook.getBookId());
+					
+					refreshBtn.fire();
+					
+					Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
+					successAlert.setTitle("Success");
+					successAlert.setHeaderText(null);
+					successAlert.setContentText(selectedBook.getTitle() + "has been maked as Finished");
+					successAlert.showAndWait();
+					
+				} else {
+					Alert alert = new Alert(Alert.AlertType.WARNING);
+					alert.setTitle("No Book Seclected");
+					alert.setHeaderText(null);
+					alert.setContentText("Please click on a book in the table first!");
+					alert.showAndWait();
+				}
+			});
+			
+			
+			Button notesBtn = new Button("Add Notes / Summary");
+			notesBtn.setOnAction(e -> {
+				Book selectedBook = tableView.getSelectionModel().getSelectedItem();
+				
+				if (selectedBook != null) {
+					AddNoteView noteView = new AddNoteView(selectedBook);
+					noteView.show();
+				} else {
+					Alert alert = new Alert(Alert.AlertType.WARNING);
+					alert.setTitle("No Book Selected");
+					alert.setHeaderText(null);
+					alert.setContentText("Please click on a book in the table first!");
+					alert.showAndWait();
+				}
+			});
 		
 		VBox root = new VBox(10);
-		root.getChildren().addAll(addBtn, deleteBtn, tableView);
+		root.getChildren().addAll(addBtn, deleteBtn, markReadBtn, notesBtn, tableView);
 		root.setStyle("-fx-padding: 20;");
 		
 		
