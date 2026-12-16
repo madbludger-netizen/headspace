@@ -136,6 +136,7 @@ public class MainApp extends Application {
 		Scene scene = new Scene(root, 800, 600);
 		primaryStage.setTitle("HeadSpace - My Library");
 		primaryStage.setScene(scene);
+		primaryStage.setMaximized(true);
 		primaryStage.show();
 	}
 	

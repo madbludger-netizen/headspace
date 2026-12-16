@@ -1,0 +1,48 @@
+.root {
+    -fx-background-color: #F5EFE0; /* Beige parchment color */
+    -fx-font-family: "Georgia";    /* Bookish serif font */
+    -fx-font-size: 14px;
+}
+
+.table-view {
+    -fx-background-color: #F5EFE0;
+    -fx-border-color: #4A5D23;
+    -fx-border-width: 2px;
+}
+
+.table-view .column-header {
+    -fx-background-color: #7B2D26; /* Burgundy header */
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #F5EFE0;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: #F5EFE0;
+    -fx-border-color: #E0D8C5;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #4A5D23; /* Green highlight when selected */
+    -fx-text-fill: white;
+}
+
+.button {
+    -fx-background-color: #7B2D26; /* Burgundy buttons */
+    -fx-text-fill: #F5EFE0;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px 16px;
+}
+
+.button:hover {
+    -fx-background-color: #5C1F1A; /* Darker burgundy on hover */
+}
+
+.label {
+    -fx-text-fill: #2B2B2B;
+    -fx-font-weight: bold;
+}
